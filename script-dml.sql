@@ -92,24 +92,24 @@ WHERE idCliente = 3;
 
 -- 2) Pedidos com status e observacao atualizados no acompanhamento operacional
 UPDATE Pedido
-SET StatusPedido = 'Concluido', Observacao = 'Entregue e conferido na loja'
+SET StatusPedido = 'Cancelado'
 WHERE idPedido = 4;
 
 UPDATE Pedido
-SET StatusPedido = 'Em Preparacao', Observacao = 'Aguardar confirmacao do Pix'
+SET StatusPedido = 'Concluido', Observacao = 'Entregue e conferido na loja'
 WHERE idPedido = 5;
 
 UPDATE Pedido
-SET Observacao = 'Encomenda corporativa com embalagem reforçada'
+SET Observacao = 'Aguardar confirmacao no pix'
 WHERE idPedido = 3;
 
 -- 3) Itens de pedido com preco unitario ajustado apos conferencia de tabela
 UPDATE ItemPedido
-SET PrecoUnitario = 46.00
+SET PrecoUnidade = 46.00
 WHERE idItemPedido = 1;
 
 UPDATE ItemPedido
-SET PrecoUnitario = 82.00
+SET PrecoUnidade = 82.00
 WHERE idItemPedido = 2;
 
 -- Cenario Y:
@@ -121,7 +121,7 @@ WHERE idItemPedido = 2;
 DELETE FROM Cliente
 WHERE idCliente = 5;
 
--- Exemplo 2 (caso algum pedido/pagamento de teste exista):
--- DELETE FROM Pagamento WHERE idPedido = 99;
--- DELETE FROM ItemPedido WHERE idPedido = 99;
--- DELETE FROM Pedido WHERE idPedido = 99;
+DELETE FROM Pagamento WHERE idPedido = 5;
+DELETE FROM ItemPedido WHERE idPedido = 5;
+DELETE FROM Pedido WHERE idPedido = 5;
+DELETE FROM Cliente WHERE idCliente = 5;
