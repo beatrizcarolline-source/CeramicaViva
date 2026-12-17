@@ -2,6 +2,7 @@
 -- Contexto: Loja de cerâmica
 -- =========================================================================
 
+DROP DATABASE IF EXISTS CeramicaDB;
 CREATE DATABASE IF NOT EXISTS CeramicaDB;
 USE CeramicaDB;
 
@@ -59,6 +60,7 @@ CREATE TABLE Fornecedor (
     CNPJ VARCHAR(18) NOT NULL,
     Telefone VARCHAR(20),
     Email VARCHAR(120),
+    Cidade VARCHAR(120) NOT NULL,
 
     CONSTRAINT uq_fornecedor_cnpj UNIQUE (CNPJ)
 );
@@ -104,7 +106,7 @@ CREATE TABLE ItemPedido (
     idPedido INT UNSIGNED NOT NULL,
     idProduto INT UNSIGNED NOT NULL,
     Quantidade DECIMAL(10,2) NOT NULL,
-    PrecoUnitario DECIMAL(10,2) NOT NULL,
+    PrecoUnidade DECIMAL(10,2) NOT NULL,
 
     CONSTRAINT fk_itempedido_pedido
         FOREIGN KEY (idPedido) REFERENCES Pedido(idPedido),
@@ -112,7 +114,7 @@ CREATE TABLE ItemPedido (
         FOREIGN KEY (idProduto) REFERENCES Produto(idProduto),
     CONSTRAINT uq_itempedido_pedido_produto UNIQUE (idPedido, idProduto),
     CONSTRAINT chk_itempedido_quantidade CHECK (Quantidade > 0),
-    CONSTRAINT chk_itempedido_preco_unitario CHECK (PrecoUnidade >= 0)
+    CONSTRAINT chk_itempedido_preco_unidade CHECK (PrecoUnidade >= 0)
 );
 
 -- PARTE 8: PAGAMENTO
